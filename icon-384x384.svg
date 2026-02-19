@@ -1,0 +1,10 @@
+<svg width="384" height="384" viewBox="0 0 384 384" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="384" height="384" rx="77" fill="url(#gradient)" />
+  <text x="77" y="260" font-family="Poppins, Arial" font-size="212" font-weight="bold" fill="white">DB</text>
+  <defs>
+    <linearGradient id="gradient" x1="0" y1="0" x2="384" y2="384" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E63946"/>
+      <stop offset="1" stop-color="#FF4D5A"/>
+    </linearGradient>
+  </defs>
+</svg>

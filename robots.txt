@@ -1,0 +1,9 @@
+# Robots.txt for DB Auto
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /private/
+Sitemap: https://dbauto.kz/sitemap.xml
+
+# Crawl-delay: 10
+Host: https://dbauto.kz

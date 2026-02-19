@@ -1,0 +1,17 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    .skeleton {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  </style>
+  <rect x="0" y="0" width="400" height="300" rx="10" fill="#F0F0F0" class="skeleton"/>
+  <circle cx="200" cy="100" r="40" fill="#E0E0E0" class="skeleton"/>
+  <rect x="100" y="160" width="200" height="20" rx="4" fill="#E0E0E0" class="skeleton"/>
+  <rect x="120" y="190" width="160" height="16" rx="3" fill="#E0E0E0" class="skeleton"/>
+  <rect x="140" y="220" width="120" height="16" rx="3" fill="#E0E0E0" class="skeleton"/>
+</svg>

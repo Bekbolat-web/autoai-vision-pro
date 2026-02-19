@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>DB Auto - Админ Панелі</title>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    .admin-wrapper {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .admin-sidebar {
+      width: 280px;
+      background: white;
+      box-shadow: 2px 0 20px rgba(0,0,0,0.05);
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .sidebar-header {
+      padding: 30px 20px;
+      text-align: center;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .sidebar-header .db-logo {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #e63946 0%, #ff4d5a 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: white;
+      margin: 0 auto 15px;
+      transform: rotate(5deg);
+      box-shadow: 0 10px 20px rgba(229,57,70,0.3);
+    }
+
+    .sidebar-nav {
+      padding: 20px 0;
+    }
+
+    .sidebar-nav .nav-link {
+      color: #333;
+      padding: 12px 25px;
+      margin: 5px 15px;
+      border-radius: 12px;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+    }
+
+    .sidebar-nav .nav-link i {
+      width: 25px;
+      color: #e63946;
+      margin-right: 10px;
+    }
+
+    .sidebar-nav .nav-link:hover {
+      background: rgba(229,57,70,0.05);
+      color: #e63946;
+      transform: translateX(5px);
+    }
+
+    .sidebar-nav .nav-link.active {
+      background: linear-gradient(135deg, #e63946 0%, #ff4d5a 100%);
+      color: white;
+    }
+
+    .sidebar-nav .nav-link.active i {
+      color: white;
+    }
+
+    .admin-main {
+      flex: 1;
+      margin-left: 280px;
+      padding: 30px;
+      background: #f8f9fa;
+    }
+
+    .admin-header {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-header h2 {
+      color: #e63946;
+      margin: 0;
+    }
+
+    .btn-logout {
+      background: transparent;
+      border: 2px solid #e63946;
+      color: #e63946;
+      padding: 8px 25px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .btn-logout:hover {
+      background: #e63946;
+      color: white;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .stats-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .stats-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(229,57,70,0.15);
+    }
+
+    .stats-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(229,57,70,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .stats-icon i {
+      font-size: 30px;
+      color: #e63946;
+    }
+
+    .stats-info h3 {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .chart-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    }
+
+    .table-card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, #e63946 0%, #ff4d5a 100%);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(229,57,70,0.3);
+    }
+
+    .car-image-small {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .action-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      margin: 0 3px;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .btn-edit {
+      background: #ffc107;
+      color: #000;
+    }
+
+    .btn-delete {
+      background: #e63946;
+      color: white;
+    }
+
+    .btn-view {
+      background: #17a2b8;
+      color: white;
+    }
+
+    .badge-active {
+      background: #4caf50;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-wrapper">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+      <div class="sidebar-header">
+        <div class="db-logo">DB</div>
+        <h4>DB Auto</h4>
+        <p class="text-muted">Админ панелі</p>
+      </div>
+      
+      <div class="sidebar-nav">
+        <nav class="nav flex-column">
+          <a class="nav-link active" href="#" onclick="showSection('dashboard')">
+            <i class="fas fa-dashboard"></i> Дашборд
+          </a>
+          <a class="nav-link" href="#" onclick="showSection('add-car')">
+            <i class="fas fa-plus-circle"></i> Машина қосу
+          </a>
+          <a class="nav-link" href="#" onclick="showSection('all-cars')">
+            <i class="fas fa-car"></i> Барлық машиналар
+          </a>
+          <a class="nav-link" href="#" onclick="showSection('orders')">
+            <i class="fas fa-shopping-cart"></i> Тапсырыстар
+          </a>
+          <a class="nav-link" href="#" onclick="showSection('settings')">
+            <i class="fas fa-cog"></i> Баптаулар
+          </a>
+          <div class="border-top my-3"></div>
+          <a class="nav-link" href="index.html" target="_blank">
+            <i class="fas fa-external-link-alt"></i> Сайтқа өту
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <div class="admin-header">
+        <h2><i class="fas fa-chart-line me-2"></i> Дашборд</h2>
+        <div class="user-info d-flex align-items-center gap-3">
+          <span><i class="fas fa-user-circle me-2"></i> Админ</span>
+          <button class="btn-logout" onclick="logout()">
+            <i class="fas fa-sign-out-alt me-2"></i>Шығу
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <div id="dashboard-section">
+        <div class="stats-grid">
+          <div class="stats-card">
+            <div class="stats-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <div class="stats-info">
+              <h3>24</h3>
+              <p class="text-muted">Барлық машиналар</p>
+            </div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <div class="stats-info">
+              <h3>1,247</h3>
+              <p class="text-muted">Бүгінгі көріністер</p>
+            </div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-icon">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <div class="stats-info">
+              <h3>89</h3>
+              <p class="text-muted">WhatsApp сұраулар</p>
+            </div>
+          </div>
+          <div class="stats-card">
+            <div class="stats-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div class="stats-info">
+              <h3>356</h3>
+              <p class="text-muted">Чатбот сұрақтар</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <h4><i class="fas fa-chart-pie text-danger me-2"></i> Категориялар бойынша</h4>
+            <canvas id="categoryChart" style="height: 300px;"></canvas>
+          </div>
+          <div class="chart-card">
+            <h4><i class="fas fa-chart-line text-danger me-2"></i> Соңғы 30 күн</h4>
+            <canvas id="viewsChart" style="height: 300px;"></canvas>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-header d-flex justify-content-between align-items-center mb-4">
+            <h4><i class="fas fa-clock text-danger me-2"></i> Соңғы қосылғандар</h4>
+            <button class="btn-add" onclick="showSection('add-car')">
+              <i class="fas fa-plus me-2"></i>Жаңа машина
+            </button>
+          </div>
+          
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Сурет</th>
+                <th>Аты</th>
+                <th>Категория</th>
+                <th>Бағасы</th>
+                <th>Статус</th>
+                <th>Әрекет</th>
+              </tr>
+            </thead>
+            <tbody id="recentCarsTable">
+              <tr>
+                <td>1</td>
+                <td><img src="https://images.unsplash.com/photo-1614162691532-0f8d4c5d6e9f?q=80&w=100&auto=format" class="car-image-small"></td>
+                <td>Porsche 911 GT3</td>
+                <td>Спорт</td>
+                <td>$169,700</td>
+                <td><span class="badge-active">Актив</span></td>
+                <td>
+                  <button class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+                  <button class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><img src="https://images.unsplash.com/photo-1622194995792-ada1f3f0bde7?q=80&w=100&auto=format" class="car-image-small"></td>
+                <td>Mercedes S-Class</td>
+                <td>Люкс</td>
+                <td>$419,300</td>
+                <td><span class="badge-active">Актив</span></td>
+                <td>
+                  <button class="action-btn btn-edit"><i class="fas fa-edit"></i></button>
+                  <button class="action-btn btn-delete"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Add Car Section -->
+      <div id="add-car-section" style="display: none;">
+        <div class="table-card">
+          <h4 class="mb-4"><i class="fas fa-plus-circle text-danger me-2"></i> Жаңа машина қосу</h4>
+          <form id="addCarForm" onsubmit="addCar(event)">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Машина аты</label>
+                <input type="text" class="form-control" id="carName" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Категория</label>
+                <select class="form-control" id="carCategory">
+                  <option value="sports">Спорт</option>
+                  <option value="luxury">Люкс</option>
+                  <option value="suv">SUV</option>
+                  <option value="electric">Электр</option>
+                  <option value="supercar">Суперкар</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Бағасы ($)</label>
+                <input type="number" class="form-control" id="carPrice" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Сурет URL</label>
+                <input type="url" class="form-control" id="carImage" required value="https://images.unsplash.com/">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Қозғалтқыш</label>
+                <input type="text" class="form-control" id="carEngine">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Қуат (hp)</label>
+                <input type="number" class="form-control" id="carHorsepower">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">0-60 mph (секунд)</label>
+                <input type="number" step="0.1" class="form-control" id="carAcceleration">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Макс жылдамдық (mph)</label>
+                <input type="number" class="form-control" id="carTopSpeed">
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-danger px-5 py-2">Машинаны қосу</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Chart
+    const ctx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Спорт', 'Люкс', 'SUV', 'Электр', 'Суперкар'],
+        datasets: [{
+          data: [8, 6, 5, 3, 4],
+          backgroundColor: ['#e63946', '#ff8a96', '#ffb3ba', '#ffd1d4', '#ff6b7c'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            position: 'bottom'
+          }
+        }
+      }
+    });
+
+    const viewsCtx = document.getElementById('viewsChart').getContext('2d');
+    new Chart(viewsCtx, {
+      type: 'line',
+      data: {
+        labels: ['1', '5', '10', '15', '20', '25', '30'],
+        datasets: [{
+          label: 'Көріністер',
+          data: [65, 120, 95, 150, 180, 210, 247],
+          borderColor: '#e63946',
+          backgroundColor: 'rgba(229,57,70,0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+
+    function showSection(section) {
+      document.getElementById('dashboard-section').style.display = 'none';
+      document.getElementById('add-car-section').style.display = 'none';
+      
+      if (section === 'dashboard') {
+        document.getElementById('dashboard-section').style.display = 'block';
+        document.querySelector('.admin-header h2').innerHTML = '<i class="fas fa-chart-line me-2"></i> Дашборд';
+      } else if (section === 'add-car') {
+        document.getElementById('add-car-section').style.display = 'block';
+        document.querySelector('.admin-header h2').innerHTML = '<i class="fas fa-plus-circle me-2"></i> Жаңа машина қосу';
+      }
+    }
+
+    function addCar(event) {
+      event.preventDefault();
+      
+      const newCar = {
+        id: Date.now(),
+        name: document.getElementById('carName').value,
+        category: document.getElementById('carCategory').value,
+        price: parseInt(document.getElementById('carPrice').value),
+        image: document.getElementById('carImage').value,
+        engine: document.getElementById('carEngine').value,
+        horsepower: document.getElementById('carHorsepower').value,
+        acceleration: document.getElementById('carAcceleration').value,
+        topSpeed: document.getElementById('carTopSpeed').value,
+        fuelType: 'Бензин'
+      };
+
+      let cars = JSON.parse(localStorage.getItem('cars') || '[]');
+      cars.push(newCar);
+      localStorage.setItem('cars', JSON.stringify(cars));
+      
+      alert('✅ Машина сәтті қосылды!');
+      document.getElementById('addCarForm').reset();
+      
+      // Дашбордқа қайта оралу
+      setTimeout(() => {
+        showSection('dashboard');
+      }, 1500);
+    }
+
+    function logout() {
+      if (confirm('Шығатыныңызға сенімдісіз бе?')) {
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

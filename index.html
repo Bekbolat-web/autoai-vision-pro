@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DB Auto - Премиум автокөліктер салоны</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="dark-mode.css">
+  <link rel="stylesheet" href="glassmorphism.css">
+  
+  <style>
+    /* Қосымша стильдер */
+    .page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease;
+    }
+    
+    .page-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .loader-car {
+      width: 100px;
+      height: 100px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: relative;
+      animation: loaderBounce 1s infinite;
+    }
+    
+    @keyframes loaderBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Page Loader -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-car">
+      <i class="fas fa-car" style="color: white; font-size: 50px; position: absolute; top: 25px; left: 25px;"></i>
+    </div>
+  </div>
+
+  <!-- Top Bar -->
+  <div id="topbar">
+    <div class="container d-flex justify-content-between">
+      <div>
+        <i class="fas fa-clock"></i> <span data-i18n="contact.working_hours">Дүйсенбі - Сенбі, 9:00 - 20:00</span>
+      </div>
+      <div>
+        <i class="fas fa-phone"></i> +7 778 107 42 72 | 
+        <i class="fab fa-whatsapp text-success"></i> +7 777 810 74 272
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container d-flex align-items-center">
+      <a href="index.html" class="logo">
+        <div class="db-logo pulse-animation">DB</div>
+        <span>DB<span>Auto</span></span>
+      </a>
+
+      <nav class="navbar ms-auto">
+        <ul>
+          <li><a href="#hero" class="active" data-i18n="nav.home">Басты</a></li>
+          <li><a href="#cars" data-i18n="nav.cars">Автокөліктер</a></li>
+          <li><a href="#ai-consultant" data-i18n="nav.ai_assistant">AI Көмекші</a></li>
+          <li><a href="all-cars.html" data-i18n="nav.catalog">Каталог</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Байланыс</a></li>
+          <li><a href="admin.html" data-i18n="nav.admin">Админ</a></li>
+        </ul>
+      </nav>
+
+      <a href="#ai-consultant" class="btn-appointment ms-3">
+        <i class="fas fa-robot"></i> <span data-i18n="nav.ai_assistant">AI Көмекші</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Slider -->
+  <section id="hero">
+    <div class="hero-slider">
+      <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=1600')">
+        <div class="slide-content">
+          <h1 data-aos="fade-up">DB <span>Auto</span></h1>
+          <p data-aos="fade-up" data-aos-delay="100" data-i18n="hero.subtitle">Тараздағы премиум автокөліктер салоны</p>
+          <div data-aos="fade-up" data-aos-delay="200">
+            <a href="#cars" class="btn-get-started" data-i18n="hero.cta">Каталогты көру</a>
+            <a href="#ai-consultant" class="btn-secondary" data-i18n="hero.ai_cta">AI Көмекші</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1492144533655-ae61256e8c78?w=1600')">
+        <div class="slide-content">
+          <h1>Премиум <span>Таңдау</span></h1>
+          <p>100+ автокөлік әрқашан дайын</p>
+          <div>
+            <a href="all-cars.html" class="btn-get-started">Барлық машиналар</a>
+          </div>
+        </div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1614162691532-0f8d4c5d6e9f?w=1600')">
+        <div class="slide-content">
+          <h1>Спорттық <span>Рух</span></h1>
+          <p>Porsche, Lamborghini, Ferrari</p>
+          <div>
+            <a href="all-cars.html?category=sports" class="btn-get-started">Көру</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-controls">
+      <span class="hero-dot active"></span>
+      <span class="hero-dot"></span>
+      <span class="hero-dot"></span>
+    </div>
+  </section>
+
+  <!-- Cars Gallery -->
+  <section id="cars" class="cars-gallery">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2 data-i18n="cars.title">Біздің автокөліктер</h2>
+        <p data-i18n="cars.subtitle">DB Auto салонындағы премиум автокөліктер</p>
+      </div>
+
+      <div class="row" id="carsContainer">
+        <!-- Машиналар main.js арқылы қосылады -->
+      </div>
+      
+      <div class="text-center mt-5" data-aos="fade-up">
+        <a href="all-cars.html" class="btn-get-started" data-i18n="cars.view_all">Барлық машиналарды көру <i class="fas fa-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="feature-box hover-lift">
+            <i class="fas fa-robot"></i>
+            <h4 data-i18n="features.ai_assistant.title">AI Көмекші</h4>
+            <p data-i18n="features.ai_assistant.desc">24/7 интеллектуалды көмекші сіздің сұрақтарыңызға жауап береді</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="feature-box hover-lift">
+            <i class="fas fa-language"></i>
+            <h4 data-i18n="features.languages.title">50+ Тіл</h4>
+            <p data-i18n="features.languages.desc">Кез келген тілде сөйлесіңіз, AI түсінеді</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-box hover-lift">
+            <i class="fas fa-balance-scale"></i>
+            <h4 data-i18n="features.compare.title">Салыстыру</h4>
+            <p data-i18n="features.compare.desc">2-3 машинаны қатар қойып салыстырыңыз</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-box hover-lift">
+            <i class="fab fa-whatsapp"></i>
+            <h4 data-i18n="features.whatsapp.title">WhatsApp</h4>
+            <p data-i18n="features.whatsapp.desc">Тікелей WhatsApp арқылы кеңес алыңыз</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Consultant -->
+  <section id="ai-consultant" class="py-5" style="background: linear-gradient(135deg, var(--secondary), white);">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2 data-i18n="ai_chat.title">AI Көмекші</h2>
+        <p data-i18n="ai_chat.subtitle">Кез келген тілде сұрақ қойыңыз</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-8 mx-auto" data-aos="fade-up" data-aos-delay="100">
+          <div class="ai-chat-widget glass-card">
+            <div class="chat-header">
+              <h4><i class="fas fa-robot me-2"></i>DB Auto AI Assistant</h4>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="message ai-message">
+                <div class="d-flex">
+                  <div class="flex-shrink-0">
+                    <div class="ai-avatar-small">
+                      <i class="fas fa-robot text-white"></i>
+                    </div>
+                  </div>
+                  <div class="flex-grow-1 ms-3">
+                    <div class="message-content">
+                      <strong>AI Көмекші:</strong> <span data-i18n="ai_chat.welcome">Сәлеметсіз бе! Мен саған көмектесе аламын.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="chat-input">
+              <div class="input-group">
+                <input type="text" class="form-control" id="userInput" data-i18n-placeholder="ai_chat.placeholder" placeholder="Сұрағыңызды жазыңыз...">
+                <button class="btn btn-danger" type="button" id="sendBtn">
+                  <i class="fas fa-paper-plane"></i>
+                </button>
+                <button class="btn btn-outline-danger" type="button" id="voiceBtn" onclick="startVoiceRecognition()">
+                  <i class="fas fa-microphone"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="container text-center" data-aos="fade-up">
+      <h3>Тест-драйвқа жазылыңыз</h3>
+      <p>Кез келген машинаны сынап көріңіз</p>
+      <a href="https://wa.me/77781074272" class="btn-cta" target="_blank">
+        <i class="fab fa-whatsapp me-2"></i>WhatsApp
+      </a>
+      <a href="tel:+77781074272" class="btn-cta-outline">
+        <i class="fas fa-phone me-2"></i>Қоңырау шалу
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="section-title" data-aos="fade-up">
+        <h2 data-i18n="contact.title">Байланыс</h2>
+        <p data-i18n="contact.subtitle">Бізбен байланысыңыз</p>
+      </div>
+
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="0">
+          <div class="contact-info hover-lift">
+            <i class="fas fa-map-marker-alt"></i>
+            <h4 data-i18n="contact.address">Мекен-жай</h4>
+            <p data-i18n="contact.address_text">Әулие Ата 31, Тараз</p>
+            <a href="#" onclick="openGoogleMaps(); return false;" data-i18n="contact.view_map">Картадан көру</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="contact-info hover-lift">
+            <i class="fas fa-phone-alt"></i>
+            <h4 data-i18n="contact.phone">Телефон</h4>
+            <p>+7 778 107 42 72</p>
+            <a href="tel:+77781074272" data-i18n="contact.call">Қоңырау шалу</a>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="contact-info hover-lift">
+            <i class="fab fa-whatsapp"></i>
+            <h4 data-i18n="contact.whatsapp">WhatsApp</h4>
+            <p>24/7 онлайн кеңес</p>
+            <a href="https://wa.me/77781074272" target="_blank" data-i18n="contact.open_whatsapp">WhatsApp ашу</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-info">
+            <h3>DB Auto Salon</h3>
+            <p data-i18n="footer.about">
+              <i class="fas fa-map-marker-alt text-danger me-2"></i>
+              Әулие Ата 31, Тараз<br>
+              <i class="fas fa-phone text-danger me-2 mt-2"></i>
+              +7 778 107 42 72<br>
+              <i class="fas fa-envelope text-danger me-2"></i>
+              info@dbauto.kz
+            </p>
+            <div class="social-links">
+              <a href="https://wa.me/77781074272" target="_blank"><i class="fab fa-whatsapp"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-telegram"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 footer-links">
+          <h4 data-i18n="footer.links">Сілтемелер</h4>
+          <ul class="list-unstyled">
+            <li><a href="#hero" data-i18n="nav.home">Басты</a></li>
+            <li><a href="#cars" data-i18n="nav.cars">Автокөліктер</a></li>
+            <li><a href="#ai-consultant" data-i18n="nav.ai_assistant">AI Көмекші</a></li>
+            <li><a href="all-cars.html" data-i18n="nav.catalog">Каталог</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 footer-links">
+          <h4 data-i18n="footer.categories">Категориялар</h4>
+          <ul class="list-unstyled">
+            <li><a href="all-cars.html?category=sports" data-i18n="categories.sports">Спорт машиналар</a></li>
+            <li><a href="all-cars.html?category=luxury" data-i18n="categories.luxury">Люкс седандар</a></li>
+            <li><a href="all-cars.html?category=suv" data-i18n="categories.suv">SUV</a></li>
+            <li><a href="all-cars.html?category=electric" data-i18n="categories.electric">Электромобильдер</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4 data-i18n="footer.newsletter">Жаңалықтар</h4>
+          <p data-i18n="footer.newsletter_text">Жаңа машиналар туралы хабарлама алыңыз</p>
+          <form onsubmit="return subscribeNewsletter(event)">
+            <input type="email" class="form-control mb-2" placeholder="Email" required>
+            <button type="submit" class="btn btn-danger w-100" data-i18n="footer.subscribe">Жазылу</button>
+          </form>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2026 <strong>DB Auto Salon</strong>. <span data-i18n="footer.copyright">Барлық құқықтар қорғалған</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  
+  <!-- AOS Init -->
+  <script>
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+  </script>
+  
+  <!-- Our JavaScript Files -->
+  <script src="main.js"></script>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <script src="pwa.js"></script>
+  <script src="push-notifications.js"></script>
+  
+  <script>
+    // Page loader
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 1000);
+    });
+    
+    // Hero Slider
+    class HeroSlider {
+      constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.dots = document.querySelectorAll('.hero-dot');
+        this.currentSlide = 0;
+        this.interval = 5000;
+        
+        if (this.slides.length > 0) {
+          this.init();
+        }
+      }
+      
+      init() {
+        this.startAutoPlay();
+        this.setupControls();
+      }
+      
+      goToSlide(index) {
+        if (index < 0 || index >= this.slides.length) return;
+        
+        this.slides[this.currentSlide]?.classList.remove('active');
+        this.dots[this.currentSlide]?.classList.remove('active');
+        
+        this.currentSlide = index;
+        
+        this.slides[this.currentSlide]?.classList.add('active');
+        this.dots[this.currentSlide]?.classList.add('active');
+      }
+      
+      nextSlide() {
+        const next = (this.currentSlide + 1) % this.slides.length;
+        this.goToSlide(next);
+      }
+      
+      startAutoPlay() {
+        this.stopAutoPlay();
+        this.timer = setInterval(() => this.nextSlide(), this.interval);
+      }
+      
+      stopAutoPlay() {
+        if (this.timer) {
+          clearInterval(this.timer);
+          this.timer = null;
+        }
+      }
+      
+      setupControls() {
+        this.dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => {
+            this.goToSlide(index);
+            this.stopAutoPlay();
+            setTimeout(() => this.startAutoPlay(), this.interval);
+          });
+        });
+        
+        const heroSection = document.getElementById('hero');
+        if (heroSection) {
+          heroSection.addEventListener('mouseenter', () => this.stopAutoPlay());
+          heroSection.addEventListener('mouseleave', () => this.startAutoPlay());
+        }
+      }
+    }
+    
+    new HeroSlider();
+  </script>
+
+</body>
+</html>

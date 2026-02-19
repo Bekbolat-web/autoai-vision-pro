@@ -1,0 +1,151 @@
+{
+  "common": {
+    "home": "Home",
+    "cars": "Cars",
+    "catalog": "Catalog",
+    "contact": "Contact",
+    "admin": "Admin",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "more": "More",
+    "back": "Back",
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "loading": "Loading..."
+  },
+  
+  "nav": {
+    "home": "Home",
+    "cars": "Cars",
+    "ai_assistant": "AI Assistant",
+    "catalog": "Catalog",
+    "contact": "Contact",
+    "admin": "Admin"
+  },
+  
+  "hero": {
+    "title": "DB Auto",
+    "subtitle": "Premium car salon in Taraz",
+    "cta": "View Catalog",
+    "ai_cta": "AI Assistant"
+  },
+  
+  "cars": {
+    "title": "Our Cars",
+    "subtitle": "Premium cars at DB Auto",
+    "price": "Price",
+    "details": "Details",
+    "engine": "Engine",
+    "horsepower": "Horsepower",
+    "acceleration": "0-60 mph",
+    "top_speed": "Top Speed",
+    "fuel_type": "Fuel Type",
+    "whatsapp": "WhatsApp",
+    "compare": "Compare",
+    "wishlist": "Add to Wishlist",
+    "view_all": "View All Cars"
+  },
+  
+  "categories": {
+    "sports": "Sports",
+    "luxury": "Luxury",
+    "suv": "SUV",
+    "sedan": "Sedan",
+    "electric": "Electric",
+    "supercar": "Supercar",
+    "classic": "Classic"
+  },
+  
+  "ai_chat": {
+    "title": "AI Assistant",
+    "subtitle": "Ask questions in any language, AI assistant helps you 24/7",
+    "welcome": "Hello! I am DB Auto AI assistant. I can help you with:",
+    "features": {
+      "info": "🚗 Information about cars",
+      "price": "💰 Price and specifications",
+      "compare": "⚖️ Comparison and selection",
+      "test_drive": "📅 Book a test drive",
+      "whatsapp": "💬 WhatsApp consultation"
+    },
+    "placeholder": "Type your question...",
+    "voice": "Voice",
+    "languages": "Speaks 50+ languages"
+  },
+  
+  "features": {
+    "ai_assistant": {
+      "title": "AI Assistant",
+      "desc": "24/7 intelligent assistant answers your questions"
+    },
+    "languages": {
+      "title": "50+ Languages",
+      "desc": "Speak in any language, AI understands and responds in the same language"
+    },
+    "compare": {
+      "title": "Compare",
+      "desc": "Compare 2-3 cars side by side with all specifications"
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "desc": "Get consultation via WhatsApp, response in 1 minute"
+    }
+  },
+  
+  "contact": {
+    "title": "Contact",
+    "subtitle": "Visit DB Auto or contact us",
+    "address": "Address",
+    "address_text": "Aulie Ata 31, Taraz",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "working_hours": "Mon - Sat, 9:00 - 20:00",
+    "view_map": "View on map",
+    "call": "Call",
+    "open_whatsapp": "Open WhatsApp"
+  },
+  
+  "footer": {
+    "about": "Largest premium car salon in Taraz",
+    "links": "Links",
+    "categories": "Categories",
+    "newsletter": "Newsletter",
+    "newsletter_text": "Get notifications about new cars and discounts",
+    "subscribe": "Subscribe",
+    "copyright": "All rights reserved"
+  },
+  
+  "admin": {
+    "dashboard": "Dashboard",
+    "add_car": "Add Car",
+    "all_cars": "All Cars",
+    "orders": "Orders",
+    "settings": "Settings",
+    "logout": "Logout",
+    "total_cars": "Total Cars",
+    "today_views": "Today's Views",
+    "whatsapp_requests": "WhatsApp Requests",
+    "chat_messages": "Chat Messages"
+  },
+  
+  "errors": {
+    "404": "Page not found",
+    "500": "Server error",
+    "network": "No internet connection",
+    "try_again": "Try again"
+  },
+  
+  "notifications": {
+    "added_to_wishlist": "Added to wishlist",
+    "removed_from_wishlist": "Removed from wishlist",
+    "added_to_compare": "Added to compare",
+    "compare_limit": "Cannot compare more than 3 cars",
+    "whatsapp_success": "WhatsApp opened",
+    "test_drive_booked": "Test drive booked",
+    "newsletter_subscribed": "Subscribed to newsletter"
+  }
+}

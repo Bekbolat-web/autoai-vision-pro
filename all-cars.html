@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="kk">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>DB Auto - Барлық автокөліктер</title>
+  <meta content="DB Auto - Барлық автокөліктер каталогы" name="description">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+  <link rel="stylesheet" href="dark-mode.css">
+  <link rel="stylesheet" href="glassmorphism.css">
+</head>
+
+<body>
+  <!-- Top Bar -->
+  <div id="topbar">
+    <div class="container d-flex justify-content-between">
+      <div><i class="fas fa-clock"></i> Дүйсенбі - Сенбі, 9:00 - 20:00</div>
+      <div><i class="fas fa-phone"></i> +7 778 107 42 72</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="header">
+    <div class="container d-flex align-items-center">
+      <a href="index.html" class="logo">
+        <div class="db-logo pulse-animation">DB</div>
+        <span>DB<span>Auto</span></span>
+      </a>
+
+      <nav class="navbar ms-auto">
+        <ul>
+          <li><a href="index.html">Басты</a></li>
+          <li><a href="all-cars.html" class="active">Барлық көліктер</a></li>
+          <li><a href="index.html#ai-consultant">AI Көмекші</a></li>
+          <li><a href="index.html#contact">Байланыс</a></li>
+          <li><a href="admin.html">Админ</a></li>
+        </ul>
+      </nav>
+
+      <a href="index.html#ai-consultant" class="btn-appointment ms-3">
+        <i class="fas fa-robot"></i> AI Көмекші
+      </a>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Барлық <span>автокөліктер</span></h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center bg-transparent">
+          <li class="breadcrumb-item"><a href="index.html" class="text-white">Басты</a></li>
+          <li class="breadcrumb-item active text-white">Барлық көліктер</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters-section">
+    <div class="container">
+      <div class="filter-card glass-card" data-aos="fade-up">
+        <div class="row">
+          <div class="col-md-4">
+            <select class="form-select" id="filterCategory">
+              <option value="all">Барлық категориялар</option>
+              <option value="sports">Спорт</option>
+              <option value="luxury">Люкс</option>
+              <option value="suv">SUV</option>
+              <option value="sedan">Седан</option>
+              <option value="electric">Электр</option>
+              <option value="supercar">Суперкар</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <input type="text" class="form-control" id="searchInput" placeholder="Іздеу...">
+          </div>
+          <div class="col-md-4">
+            <button class="btn-filter" onclick="filterCars()">Сүзгілеу</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cars Grid -->
+  <section class="cars-section">
+    <div class="container">
+      <div class="row" id="carsContainer"></div>
+      <nav>
+        <ul class="pagination" id="pagination"></ul>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-info">
+            <h3>DB Auto Salon</h3>
+            <p>
+              <i class="fas fa-map-marker-alt text-danger me-2"></i>
+              Әулие Ата 31, Тараз, Қазақстан 080000<br>
+              <i class="fas fa-phone text-danger me-2 mt-2"></i>
+              +7 778 107 42 72<br>
+              <i class="fas fa-envelope text-danger me-2"></i>
+              info@dbauto.kz<br>
+            </p>
+            <div class="social-links">
+              <a href="https://wa.me/77781074272" target="_blank"><i class="fab fa-whatsapp"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-tiktok"></i></a>
+              <a href="#"><i class="fab fa-telegram"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 footer-links">
+          <h4>Сілтемелер</h4>
+          <ul>
+            <li><a href="index.html">Басты</a></li>
+            <li><a href="all-cars.html">Барлық көліктер</a></li>
+            <li><a href="index.html#ai-consultant">AI Көмекші</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 footer-links">
+          <h4>Категориялар</h4>
+          <ul>
+            <li><a href="#">Спорт машиналар</a></li>
+            <li><a href="#">Люкс седандар</a></li>
+            <li><a href="#">SUV</a></li>
+            <li><a href="#">Электромобильдер</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-6 footer-newsletter">
+          <h4>Жаңалықтар</h4>
+          <p>Жаңа машиналар туралы хабарлама алыңыз</p>
+          <form onsubmit="return subscribeNewsletter(event)">
+            <input type="email" class="form-control mb-2" placeholder="Email" required>
+            <button type="submit" class="btn w-100">Жазылу</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="copyright">
+        &copy; 2026 <strong>DB Auto Salon</strong>. Барлық құқықтар қорғалған
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // AOS инициализация
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 100
+    });
+
+    // МАШИНАЛАР - ЖЕРГІЛІКТІ СУРЕТТЕРМЕН
+    const cars = [
+      // Спорт машиналар
+      { id: 1, name: "Porsche 911 GT3", price: 169700, image: "images/cars/porsche-911.jpg", engine: "4.0L Flat-6", horsepower: 502, acceleration: 3.2, topSpeed: 197, fuelType: "Бензин", category: "sports" },
+      { id: 2, name: "Porsche 718 Cayman", price: 100500, image: "images/cars/porsche-718.jpg", engine: "4.0L Flat-6", horsepower: 414, acceleration: 4.2, topSpeed: 187, fuelType: "Бензин", category: "sports" },
+      { id: 3, name: "Chevrolet Corvette", price: 105000, image: "images/cars/corvette.jpg", engine: "5.5L V8", horsepower: 670, acceleration: 2.6, topSpeed: 195, fuelType: "Бензин", category: "sports" },
+      { id: 4, name: "Nissan GT-R", price: 113540, image: "images/cars/nissan-gtr.jpg", engine: "3.8L V6", horsepower: 565, acceleration: 2.9, topSpeed: 196, fuelType: "Бензин", category: "sports" },
+      { id: 5, name: "Ferrari F8 Tributo", price: 276000, image: "images/cars/ferrari-f8.jpg", engine: "3.9L V8", horsepower: 710, acceleration: 2.9, topSpeed: 211, fuelType: "Бензин", category: "supercar" },
+      { id: 6, name: "Lamborghini Huracán", price: 248000, image: "images/cars/lamborghini-huracan.jpg", engine: "5.2L V10", horsepower: 631, acceleration: 2.9, topSpeed: 202, fuelType: "Бензин", category: "supercar" },
+      { id: 7, name: "McLaren 720S", price: 299000, image: "images/cars/mclaren-720s.jpg", engine: "4.0L V8", horsepower: 710, acceleration: 2.7, topSpeed: 212, fuelType: "Бензин", category: "supercar" },
+      
+      // Люкс седандар
+      { id: 8, name: "Mercedes-Benz S-Class", price: 419300, image: "images/cars/mercedes-s-class.jpg", engine: "4.0L V8", horsepower: 496, acceleration: 4.4, topSpeed: 155, fuelType: "Бензин", category: "luxury" },
+      { id: 9, name: "BMW 7 Series", price: 113100, image: "images/cars/bmw-7.jpg", engine: "4.4L V8", horsepower: 617, acceleration: 3.7, topSpeed: 177, fuelType: "Бензин", category: "luxury" },
+      { id: 10, name: "Audi A8", price: 95000, image: "images/cars/audi-a8.jpg", engine: "3.0L V6", horsepower: 335, acceleration: 5.6, topSpeed: 155, fuelType: "Бензин", category: "luxury" },
+      
+      // SUV
+      { id: 11, name: "BMW X5 M Competition", price: 113100, image: "images/cars/bmw-x5.jpg", engine: "4.4L V8", horsepower: 617, acceleration: 3.7, topSpeed: 177, fuelType: "Бензин", category: "suv" },
+      { id: 12, name: "Land Cruiser 300", price: 110000, image: "images/cars/land-cruiser.jpg", engine: "3.5L V6", horsepower: 409, acceleration: 6.7, topSpeed: 140, fuelType: "Бензин", category: "suv" },
+      { id: 13, name: "Range Rover", price: 120000, image: "images/cars/range-rover.jpg", engine: "4.4L V8", horsepower: 523, acceleration: 4.5, topSpeed: 155, fuelType: "Бензин", category: "suv" },
+      { id: 14, name: "Mercedes-Benz G-Class", price: 180000, image: "images/cars/mercedes-g-class.jpg", engine: "4.0L V8", horsepower: 577, acceleration: 4.5, topSpeed: 130, fuelType: "Бензин", category: "suv" },
+      { id: 15, name: "Nissan Pathfinder", price: 34000, image: "images/cars/nissan-pathfinder.jpg", engine: "3.5L V6", horsepower: 284, acceleration: 7.5, topSpeed: 125, fuelType: "Бензин", category: "suv" },
+      { id: 16, name: "Mitsubishi Pajero", price: 38000, image: "images/cars/mitsubishi-pajero.jpg", engine: "3.8L V6", horsepower: 247, acceleration: 8.5, topSpeed: 120, fuelType: "Бензин", category: "suv" },
+      
+      // Седандар
+      { id: 17, name: "Toyota Camry", price: 35000, image: "images/cars/toyota-camry.jpg", engine: "2.5L", horsepower: 203, acceleration: 7.8, topSpeed: 130, fuelType: "Бензин", category: "sedan" },
+      { id: 18, name: "Honda Accord", price: 32000, image: "images/cars/honda-accord.jpg", engine: "1.5L", horsepower: 192, acceleration: 7.3, topSpeed: 125, fuelType: "Бензин", category: "sedan" },
+      { id: 19, name: "Honda Civic", price: 25000, image: "images/cars/honda-civic.jpg", engine: "2.0L", horsepower: 158, acceleration: 8.2, topSpeed: 120, fuelType: "Бензин", category: "sedan" },
+      { id: 20, name: "Kia K5", price: 24000, image: "images/cars/kia-k5.jpg", engine: "2.5L", horsepower: 191, acceleration: 7.0, topSpeed: 130, fuelType: "Бензин", category: "sedan" },
+      { id: 21, name: "Hyundai Sonata", price: 23500, image: "images/cars/hyundai-sonata.jpg", engine: "2.5L", horsepower: 191, acceleration: 7.2, topSpeed: 130, fuelType: "Бензин", category: "sedan" },
+      
+      // Электр
+      { id: 22, name: "Tesla Model S Plaid", price: 135990, image: "images/cars/tesla-model-s.jpg", engine: "Электр", horsepower: 1020, acceleration: 1.99, topSpeed: 200, fuelType: "Электр", category: "electric" },
+      { id: 23, name: "Tesla Model 3", price: 45000, image: "images/cars/tesla-model-3.jpg", engine: "Электр", horsepower: 480, acceleration: 3.1, topSpeed: 162, fuelType: "Электр", category: "electric" },
+      { id: 24, name: "Porsche Taycan", price: 120000, image: "images/cars/porsche-taycan.jpg", engine: "Электр", horsepower: 616, acceleration: 2.6, topSpeed: 161, fuelType: "Электр", category: "electric" }
+    ];
+
+    let currentPage = 1;
+    const carsPerPage = 9;
+
+    function displayCars(filteredCars = cars) {
+      const container = document.getElementById('carsContainer');
+      const start = (currentPage - 1) * carsPerPage;
+      const end = start + carsPerPage;
+      const paginatedCars = filteredCars.slice(start, end);
+      
+      container.innerHTML = '';
+      paginatedCars.forEach(car => {
+        container.innerHTML += `
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="${Math.random() * 200}">
+            <div class="car-card glass-card">
+              <img src="${car.image}" alt="${car.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x300?text=DB+Auto'">
+              <h3>${car.name}</h3>
+              <p class="price">$${car.price.toLocaleString()}</p>
+              <button class="btn-details" onclick="toggleDetails(${car.id})">
+                <i class="fas fa-info-circle"></i> Толық ақпарат
+              </button>
+              <div class="expanded-info" id="details-${car.id}" style="display:none">
+                <div class="spec-item"><span>Қозғалтқыш:</span> <strong>${car.engine}</strong></div>
+                <div class="spec-item"><span>Қуат:</span> <strong>${car.horsepower} hp</strong></div>
+                <div class="spec-item"><span>0-60 mph:</span> <strong>${car.acceleration} с</strong></div>
+                <div class="spec-item"><span>Макс жылдамдық:</span> <strong>${car.topSpeed} mph</strong></div>
+                <button class="btn-whatsapp" onclick="connectWhatsApp(${car.id})"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button class="btn-compare" onclick="compareCar(${car.id})"><i class="fas fa-balance-scale"></i> Салыстыру</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      updatePagination(filteredCars.length);
+    }
+
+    function toggleDetails(id) {
+      const details = document.getElementById(`details-${id}`);
+      if (details) {
+        details.style.display = details.style.display === 'none' ? 'block' : 'none';
+      }
+    }
+
+    function connectWhatsApp(id) {
+      const car = cars.find(c => c.id === id);
+      if (!car) return;
+      const message = encodeURIComponent(`Сәлеметсіз бе? ${car.name} ($${car.price}) туралы сұрақым бар`);
+      window.open(`https://wa.me/77781074272?text=${message}`, '_blank');
+    }
+
+    let compareList = JSON.parse(localStorage.getItem('compareList') || '[]');
+    
+    function compareCar(id) {
+      const car = cars.find(c => c.id === id);
+      if (!car) return;
+      
+      if (compareList.includes(id)) {
+        compareList = compareList.filter(i => i !== id);
+        alert(`❌ ${car.name} алынып тасталды`);
+      } else {
+        if (compareList.length >= 3) return alert('⚠️ 3 машинадан артық емес');
+        compareList.push(id);
+        alert(`✅ ${car.name} қосылды`);
+      }
+      localStorage.setItem('compareList', JSON.stringify(compareList));
+      
+      if (compareList.length === 2) {
+        if (confirm('Салыстыру бетіне өту?')) {
+          window.location.href = `compare.html?ids=${compareList.join(',')}`;
+        }
+      }
+    }
+
+    function filterCars() {
+      const category = document.getElementById('filterCategory').value;
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = cars.filter(car => 
+        (category === 'all' || car.category === category) &&
+        car.name.toLowerCase().includes(search)
+      );
+      currentPage = 1;
+      displayCars(filtered);
+    }
+
+    function updatePagination(total) {
+      const totalPages = Math.ceil(total / carsPerPage);
+      let html = '';
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<li class="page-item ${i === currentPage ? 'active' : ''}">
+          <a class="page-link" href="#" onclick="changePage(${i}); return false;">${i}</a>
+        </li>`;
+      }
+      document.getElementById('pagination').innerHTML = html;
+    }
+
+    function changePage(page) {
+      currentPage = page;
+      displayCars();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Іздеу инпутына Enter басқанда
+    document.getElementById('searchInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        filterCars();
+      }
+    });
+
+    displayCars();
+  </script>
+</body>
+</html>

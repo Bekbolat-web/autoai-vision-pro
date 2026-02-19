@@ -1,0 +1,151 @@
+{
+  "common": {
+    "home": "Главная",
+    "cars": "Автомобили",
+    "catalog": "Каталог",
+    "contact": "Контакты",
+    "admin": "Админ",
+    "search": "Поиск",
+    "filter": "Фильтр",
+    "all": "Все",
+    "more": "Подробнее",
+    "back": "Назад",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "delete": "Удалить",
+    "edit": "Редактировать",
+    "add": "Добавить",
+    "close": "Закрыть",
+    "loading": "Загрузка..."
+  },
+  
+  "nav": {
+    "home": "Главная",
+    "cars": "Автомобили",
+    "ai_assistant": "AI Помощник",
+    "catalog": "Каталог",
+    "contact": "Контакты",
+    "admin": "Админ"
+  },
+  
+  "hero": {
+    "title": "DB Auto",
+    "subtitle": "Премиум автосалон в Таразе",
+    "cta": "Смотреть каталог",
+    "ai_cta": "AI Помощник"
+  },
+  
+  "cars": {
+    "title": "Наши автомобили",
+    "subtitle": "Премиум автомобили в DB Auto",
+    "price": "Цена",
+    "details": "Подробнее",
+    "engine": "Двигатель",
+    "horsepower": "Мощность",
+    "acceleration": "0-60 mph",
+    "top_speed": "Макс. скорость",
+    "fuel_type": "Топливо",
+    "whatsapp": "WhatsApp",
+    "compare": "Сравнить",
+    "wishlist": "В избранное",
+    "view_all": "Смотреть все автомобили"
+  },
+  
+  "categories": {
+    "sports": "Спорт",
+    "luxury": "Люкс",
+    "suv": "Внедорожник",
+    "sedan": "Седан",
+    "electric": "Электро",
+    "supercar": "Суперкар",
+    "classic": "Классика"
+  },
+  
+  "ai_chat": {
+    "title": "AI Помощник",
+    "subtitle": "Задавайте вопросы на любом языке, AI помощник поможет вам 24/7",
+    "welcome": "Здравствуйте! Я AI помощник DB Auto. Я могу помочь вам:",
+    "features": {
+      "info": "🚗 Информация об автомобилях",
+      "price": "💰 Цена и технические характеристики",
+      "compare": "⚖️ Сравнение и выбор",
+      "test_drive": "📅 Запись на тест-драйв",
+      "whatsapp": "💬 Консультация через WhatsApp"
+    },
+    "placeholder": "Напишите ваш вопрос...",
+    "voice": "Голос",
+    "languages": "Говорит на 50+ языках"
+  },
+  
+  "features": {
+    "ai_assistant": {
+      "title": "AI Помощник",
+      "desc": "24/7 интеллектуальный помощник отвечает на ваши вопросы"
+    },
+    "languages": {
+      "title": "50+ Языков",
+      "desc": "Говорите на любом языке, AI понимает и отвечает на том же языке"
+    },
+    "compare": {
+      "title": "Сравнение",
+      "desc": "Сравните 2-3 автомобиля по всем характеристикам"
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "desc": "Получите консультацию через WhatsApp, ответ за 1 минуту"
+    }
+  },
+  
+  "contact": {
+    "title": "Контакты",
+    "subtitle": "Приходите в DB Auto или свяжитесь с нами",
+    "address": "Адрес",
+    "address_text": "Аулие Ата 31, Тараз",
+    "phone": "Телефон",
+    "whatsapp": "WhatsApp",
+    "working_hours": "Пн - Сб, 9:00 - 20:00",
+    "view_map": "Смотреть на карте",
+    "call": "Позвонить",
+    "open_whatsapp": "Открыть WhatsApp"
+  },
+  
+  "footer": {
+    "about": "Крупнейший премиум автосалон в Таразе",
+    "links": "Ссылки",
+    "categories": "Категории",
+    "newsletter": "Новости",
+    "newsletter_text": "Получайте уведомления о новых автомобилях и скидках",
+    "subscribe": "Подписаться",
+    "copyright": "Все права защищены"
+  },
+  
+  "admin": {
+    "dashboard": "Дашборд",
+    "add_car": "Добавить машину",
+    "all_cars": "Все машины",
+    "orders": "Заказы",
+    "settings": "Настройки",
+    "logout": "Выход",
+    "total_cars": "Всего машин",
+    "today_views": "Просмотров сегодня",
+    "whatsapp_requests": "WhatsApp запросы",
+    "chat_messages": "Сообщений чатбота"
+  },
+  
+  "errors": {
+    "404": "Страница не найдена",
+    "500": "Ошибка сервера",
+    "network": "Нет интернета",
+    "try_again": "Повторить"
+  },
+  
+  "notifications": {
+    "added_to_wishlist": "Добавлено в избранное",
+    "removed_from_wishlist": "Удалено из избранного",
+    "added_to_compare": "Добавлено в сравнение",
+    "compare_limit": "Нельзя сравнить больше 3 машин",
+    "whatsapp_success": "WhatsApp открыт",
+    "test_drive_booked": "Вы записаны на тест-драйв",
+    "newsletter_subscribed": "Вы подписались на новости"
+  }
+}

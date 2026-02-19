@@ -1,0 +1,20 @@
+<svg width="300" height="20" viewBox="0 0 300 20" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="300" height="20" rx="10" fill="#F0F0F0"/>
+  <style>
+    @keyframes progress {
+      0% { width: 0%; }
+      50% { width: 100%; }
+      100% { width: 0%; }
+    }
+    .progress {
+      animation: progress 2s ease-in-out infinite;
+    }
+  </style>
+  <rect x="0" y="0" height="20" rx="10" fill="url(#gradient)" class="progress"/>
+  <defs>
+    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E63946"/>
+      <stop offset="100%" stop-color="#FF4D5A"/>
+    </linearGradient>
+  </defs>
+</svg>
